@@ -1,0 +1,312 @@
+[
+  {
+    "direction": "Agent 应用开发",
+    "role_terms": ["Agent开发", "Agent研发", "Agent工程", "Agent实习生", "Agent应用开发", "Agent应用研发", "Agent engineer", "Agent developer", "智能体开发", "智能体研发", "智能体工程", "智能体应用开发", "AI应用开发", "AI应用研发", "大模型应用开发", "大模型应用研发", "LLM应用开发", "RAG应用开发", "RAG开发", "Agent工程师", "Agent实习", "Agent应用工程师", "智能体工程师", "智能体实习", "AI应用工程师", "大模型应用工程师", "LLM应用工程师", "智能体应用工程师", "AI application engineer", "LLM application developer", "LLM application engineer", "AI Agent Intern"],
+    "role_card": {
+      "id": "AG-ROLE",
+      "title": "Agent 开发实习看哪些个人交付",
+      "type": "岗位职责参考",
+      "job_example": "按已确认的开发、工具接入或评测工作，比对目标职位说明中的具体职责；每个岗位单独核实。",
+      "search_terms": ["Agent 开发实习生", "智能体研发实习生", "大模型应用开发实习生"],
+      "screening_tip": "打开职位描述，看具体任务是接工具、开发应用、评测效果还是训练模型。用自己能演示的一项工作判断是否值得投。",
+      "sources": []
+    },
+    "stack_topics": [
+      {
+        "terms": ["工具调用", "模型选工具", "模型选函数", "模型决定调用", "让模型调用", "给模型注册工具", "Agent框架", "编排步骤", "编排工作流", "function calling", "tool calling", "LangChain", "LangGraph"],
+        "context_terms": ["模型", "智能体", "Agent"],
+        "contextual_terms": ["选一个函数", "选哪个函数", "选择函数", "选择工具", "提供工具", "注册工具", "声明工具"],
+        "project_terms": ["按节点走流程", "多个工具之间选择", "模型选择下一步", "模型决定下一步", "按步骤执行工具"],
+        "card": {"id": "STACK-AGENT", "group": "Agent 的工具和流程", "options": [
+          {"label": "LangChain", "description": "我用它把模型和自己要提供的工具接在一起。"},
+          {"label": "LangGraph", "description": "我用节点、状态和条件分支组织执行步骤。"},
+          {"label": "模型 SDK 的工具接口", "description": "我在请求里声明工具，并处理模型返回的工具调用。"},
+          {"label": "自己写的 Python 函数", "description": "我自己写判断和函数调用来串起流程。"}
+        ], "sources": ["https://docs.langchain.com/oss/python/langchain/overview", "https://docs.langchain.com/oss/python/langgraph/overview"]}
+      },
+      {
+        "terms": ["接入模型", "接模型", "调模型", "调用大模型", "大模型API", "模型接口", "调接口", "调用接口"],
+        "context_terms": ["接口", "模型", "HTTP", "SDK", "API", "服务端"],
+        "contextual_terms": ["发请求", "发送请求", "发给模型", "传给模型", "查价格", "查价", "查询价格", "读回回复", "读取回复"],
+        "project_terms": ["请求模型服务", "把用户的话发给模型", "接大模型接口"],
+        "card": {"id": "STACK-CLIENT", "group": "请求接口的客户端", "options": [
+          {"label": "requests", "description": "我用 requests.get 或 requests.post 发送请求。"},
+          {"label": "HTTPX", "description": "我用 httpx 或 AsyncClient 调用接口。"},
+          {"label": "OpenAI Python SDK", "description": "我用 openai 包里的客户端发请求。可连接兼容接口，模型提供方另行确认。"},
+          {"label": "服务商自己的 SDK", "description": "我用服务商提供的客户端库发请求，名字可以稍后补。"}
+        ]}
+      },
+      {
+        "terms": ["训练模型", "训练脚本", "模型训练", "训练和微调", "微调模型", "模型微调", "跑训练", "模型推理", "跑推理", "训练与推理", "训练和推理", "PyTorch", "TensorFlow", "transformers"],
+        "context_terms": ["模型", "权重", "训练集", "LoRA", "PEFT"],
+        "contextual_terms": ["微调"],
+        "project_terms": ["复现开源模型", "开源模型复现", "复现论文模型", "跑官方训练脚本", "用自己的数据微调", "加载权重做预测"],
+        "card": {"id": "STACK-TRAIN", "group": "模型训练与推理", "options": [
+          {"label": "PyTorch", "description": "我用过 torch，例如处理张量、加载模型权重或运行训练。"},
+          {"label": "Hugging Face Transformers", "description": "我用过 transformers 包来加载模型、运行推理或训练。"},
+          {"label": "TensorFlow", "description": "我使用 tensorflow 包里的张量或模型接口。"},
+          {"label": "Keras", "description": "我使用 keras 或 tf.keras 构建、训练或加载模型。"},
+          {"label": "项目自带脚本", "description": "我用仓库提供的脚本跑实验，底层框架名称还不确定。"}
+        ], "sources": ["https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html", "https://huggingface.co/docs/transformers/index"]}
+      },
+      {
+        "terms": ["文档检索", "检索问答", "知识库检索", "查文档再回答", "向量检索", "向量索引", "检索片段", "查回相关段落", "RAG"],
+        "card": {"id": "STACK-RETRIEVE", "group": "查找资料时实际使用的工具", "options": [
+          {"label": "文本或关键词匹配", "description": "按词在文档或原有搜索功能里查找相关段落。"},
+          {"label": "FAISS", "description": "我用 FAISS 建立或查询向量索引。"},
+          {"label": "Chroma", "description": "我在 Chroma 集合里存入或查询资料。"},
+          {"label": "pgvector", "description": "我在 PostgreSQL 里用 vector 扩展存储或检索向量。"},
+          {"label": "Milvus", "description": "我在 Milvus 集合上写入或查询向量。"}
+        ]}
+      },
+      {
+        "terms": ["处理数据表", "清洗数据", "清洗表格", "合并表格", "核对数据表", "处理CSV", "读取CSV", "数据预处理"],
+        "project_terms": ["把几张表合在一起", "清理重复行", "合并多个表格", "按月汇总记录"],
+        "card": {"id": "STACK-DATA", "group": "处理数据的方法与工具", "options": [
+          {"label": "pandas", "description": "我用 DataFrame 读表、筛选或合并数据。"},
+          {"label": "SQL", "description": "我写查询来筛选记录或关联数据表。"},
+          {"label": "Excel", "description": "我在工作簿里用筛选、公式或透视表处理数据。"},
+          {"label": "Python 标准库", "description": "我用 csv 等内置模块读取或转换数据。"}
+        ]}
+      },
+      {
+        "terms": ["写后端接口", "开发后端接口", "实现后端接口", "封装成接口", "提供HTTP接口", "提供API服务", "写服务端路由"],
+        "project_terms": ["给前端提供接口", "接收前端请求", "做了预约接口"],
+        "card": {"id": "STACK-SERVER", "group": "后端接口实现", "options": [
+          {"label": "FastAPI", "description": "我用 FastAPI 定义路由和接口参数。"},
+          {"label": "Flask", "description": "我用 Flask 的路由函数处理请求。"},
+          {"label": "Django", "description": "我在 Django 里编写 URL 路由和视图。"},
+          {"label": "Spring Boot", "description": "我在 Spring Boot 应用里编写 Controller 接收请求。"}
+        ]}
+      },
+      {
+        "terms": ["写前端页面", "开发表单页面", "编写前端组件", "实现前端页面", "搭建交互界面", "搭建演示界面"],
+        "project_terms": ["交互演示页面", "网页表单", "可视化看板"],
+        "card": {"id": "STACK-UI", "group": "页面与演示界面", "options": [
+          {"label": "Vue", "description": "我用 Vue 组件组织页面和交互。"},
+          {"label": "React", "description": "我用 React 组件呈现数据和处理交互。"},
+          {"label": "Streamlit", "description": "我在 Python 脚本中用 Streamlit 控件搭界面。"},
+          {"label": "Gradio", "description": "我用 Gradio 把函数接到演示界面的输入和输出。"}
+        ]}
+      },
+      {
+        "terms": ["写自动化测试", "编写测试脚本", "测试后端接口", "做接口测试", "写单元测试", "测试页面交互"],
+        "card": {"id": "STACK-TEST", "group": "测试与验证", "options": [
+          {"label": "pytest", "description": "我写 Python 测试函数，用 pytest 运行断言。"},
+          {"label": "unittest", "description": "我用 Python 的 unittest 组织和运行测试。"},
+          {"label": "Postman", "description": "我在 Postman 发送请求并检查接口返回。"},
+          {"label": "Playwright", "description": "我用 Playwright 驱动浏览器并验证页面行为。"}
+        ]}
+      },
+      {
+        "terms": ["部署服务", "部署到服务器", "在服务器上部署", "打包容器", "配置运行环境", "搭建实验环境", "搭建运行环境", "管理依赖", "环境搭建"],
+        "card": {"id": "STACK-ENV", "group": "运行环境和部署", "options": [
+          {"label": "Linux", "description": "我在 Linux 终端配置环境或运行服务。"},
+          {"label": "Conda", "description": "我用 conda 创建环境或安装依赖。"},
+          {"label": "venv", "description": "我用 Python 的 venv 创建独立环境。"},
+          {"label": "Docker", "description": "我用镜像和容器运行或部署程序。"}
+        ]}
+      }
+    ],
+    "term_topics": [
+      {
+        "terms": ["调接口", "调用接口", "调模型", "调用大模型", "模型接口", "大模型API", "工具调用", "模型选函数", "模型选工具", "模型决定调用", "写了查价函数", "写了查价的函数", "function calling", "tool calling"],
+        "context_terms": ["接口", "函数", "服务端", "HTTP", "SDK", "API", "模型"],
+        "contextual_terms": ["发请求", "发送请求", "查价格", "查价", "查询价格", "取价格", "获取价格", "取数据", "返回数据", "传参数", "选工具", "选一个函数", "选哪个函数", "选择函数", "选择工具", "发给模型", "传给模型", "读回回复"],
+        "project_terms": ["调用外部服务", "请求外部接口", "把请求转给工具", "调用函数查询数据", "模型选择要调用的函数"],
+        "card": {"id": "TERM-CALL", "options": [
+          {"label": "我的代码向另一个服务请求数据", "description": "接口调用（API 调用）。代码发出请求，再读取对方返回的数据。"},
+          {"label": "我把用户的话发给模型，读取它的回复", "description": "大模型 API 调用。可以回忆自己传入的消息和读回的内容。"},
+          {"label": "我让模型选择要用的函数，再用代码执行", "description": "模型工具调用（Tool Calling）。模型给出要调用的工具和参数，程序负责执行。"}
+        ]}
+      },
+      {
+        "terms": ["按价格排序", "按到手价排序", "按价格从低到高", "按价格从小到大", "按规则排序", "按价格排", "按预算筛", "按条件筛", "按距离排序", "价格排序", "比价排序"],
+        "project_terms": ["按预算", "按时长筛选", "按阈值筛选", "比较字段值", "按金额排序", "按数值范围筛选"],
+        "card": {"id": "TERM-RULE", "options": [
+          {"label": "我写条件，把不符合要求的项筛掉", "description": "条件过滤。能够说清保留或排除某一项的条件。"},
+          {"label": "我用一个字段给结果排先后", "description": "按字段排序。例如按价格排序只改变先后顺序。"}
+        ]}
+      },
+      {
+        "terms": ["从文档里找", "从资料里找", "查文档再回答", "分段找资料", "返回相关段落", "检索片段", "文档检索", "知识库检索", "检索问答", "向量检索", "RAG", "查回相关的原文段落", "查回相关段落", "搜出跟问题有关的几段文字"],
+        "project_terms": ["文档问答", "资料问答", "讲义问答", "手册问答", "从讲义里找答案", "根据手册回答", "根据文档回答", "从资料找答案", "查到对应条文"],
+        "card": {"id": "TERM-RETRIEVE", "options": [
+          {"label": "我把长文档拆成能单独查找的小段", "description": "文档分块。"},
+          {"label": "我用问题查回相关的原文段落", "description": "文档检索。"},
+          {"label": "我把查到的原文连同问题一起交给模型回答", "description": "检索增强生成（RAG）。"}
+        ]}
+      },
+      {
+        "terms": ["核对引用", "核对出处", "核验引用", "检查引用", "问答评测"],
+        "context_terms": ["问答", "引用", "回答", "出处", "答案"],
+        "contextual_terms": ["对照原文", "看原文能不能支持", "检查原文能否支持", "点开回答后面的出处", "打开回答的出处"],
+        "project_terms": ["显示答案出处", "标出引用", "列出答案出处", "核对答案来源"],
+        "card": {"id": "TERM-EVAL", "options": [
+          {"label": "我检查回答是否附了来源", "description": "引用存在性检查。"},
+          {"label": "我打开来源，检查原文能否支持回答", "description": "引用内容核验。"}
+        ]}
+      },
+      {
+        "terms": ["程序点网页", "程序点击网页", "自动点按钮", "自动点击按钮", "读取页面状态", "页面状态校验", "浏览器自动化"],
+        "project_terms": ["自动填写网页", "自动操作网页", "自动填写表单"],
+        "card": {"id": "TERM-PAGE", "options": [
+          {"label": "我写步骤让程序在网页上点击或输入", "description": "浏览器自动化。"},
+          {"label": "我在操作后检查页面是否到了预期状态", "description": "页面状态校验。"}
+        ]}
+      },
+      {
+        "terms": ["只重跑", "从失败那步继续", "从失败步骤继续", "失败后接着跑", "记住做到哪一步", "保存任务进度", "断点续跑", "中断恢复"],
+        "project_terms": ["失败的部分重新跑", "从上次中断处继续"],
+        "card": {"id": "TERM-RESUME", "options": [
+          {"label": "我记录每一步做到哪里", "description": "任务状态记录。"},
+          {"label": "我让任务从上次保存的位置接着执行", "description": "断点续跑。"}
+        ]}
+      },
+      {
+        "terms": ["只更新改过的文档", "只更新改动的文档", "只重建内容有变化", "只重建改过", "增量索引", "更新索引"],
+        "project_terms": ["文档更新后能查到新内容", "只处理变过的文档"],
+        "card": {"id": "TERM-INDEX", "options": [
+          {"label": "我只给改动过的资料重新建索引", "description": "增量索引更新。"},
+          {"label": "我用同一个问题检查新段落能否查到", "description": "索引更新验证。"}
+        ]}
+      },
+      {
+        "terms": ["缺信息就追问", "缺信息时追问", "缺参数就问", "等用户确认", "根据回答走不同步骤", "按回答走不同分支", "多轮交互", "交互卡"],
+        "project_terms": ["缺信息会接着问", "信息不全会追问", "用户确认后才执行"],
+        "card": {"id": "TERM-FLOW", "options": [
+          {"label": "我设置了缺少信息时向用户补问", "description": "澄清提问。"},
+          {"label": "我让程序根据用户回答进入不同步骤", "description": "条件分支。"}
+        ]}
+      }
+    ],
+    "cases": [
+      {
+        "terms": ["RAG", "检索增强", "检索问答", "知识库问答", "文档检索", "知识库检索", "向量检索", "检索片段", "召回片段", "向量召回", "知识库召回", "混合检索", "关键词检索", "BM25", "rerank", "查回相关的原文段落", "查回相关段落", "搜出跟问题有关的几段文字"],
+        "contextual_terms": ["分块", "切片", "切段", "证据审核", "重排"],
+        "context_terms": ["RAG", "检索", "知识库", "向量", "嵌入", "文档", "召回", "问答", "BGE", "BM25"],
+        "card": {
+          "id": "AG-RAG",
+          "title": "知识库问答项目，分清资料整理与检索实现",
+          "type": "通用写作参考",
+          "style_rule": "写出资料按什么规则拆分、查询后怎样核对。确认检索片段随问题送入模型后才可写“检索增强生成”。",
+          "writing_examples": [
+            {"confirmed": ["对照问题检查返回的段落"], "resume": ["对照查询问题核查返回的原文段落。"]},
+            {"confirmed": ["按条目标题切分资料", "为片段保留出处", "用预先知道出处的问题检查返回片段", "把找错出处的问题和实际片段记录下来"], "resume": ["按条目标题拆分资料，为检索片段保留出处，便于返回后核对原文。", "用已知出处的问题检查返回片段，将出处不符的问题和实际片段整理成记录。"]}
+          ],
+          "audit": "只做资料整理、检索核对、实现检索、搭建整套问答是不同贡献。按学生亲自完成的步骤选动词。",
+          "evidence_tip": "找回一个具体问题、应参考的原文段落和实际检索片段。若本人调整过检索排序，可对照同一问题在改动前后的候选段落及顺序。量化总体效果还需同一批样例的评分记录。",
+          "sources": [{"title": "LangChain 官方教程 · Evaluate a RAG application（技术参考）", "url": "https://docs.langchain.com/langsmith/evaluate-rag-tutorial", "checked": "2026-11-22"}]
+        }
+      },
+      {
+        "terms": ["MCP", "工具调用", "function calling", "tool calling", "工具参数", "工具返回", "工具报错"],
+        "contextual_terms": ["接工具", "接入工具", "参数校验"],
+        "context_terms": ["智能体", "Agent", "模型调用", "MCP", "工具"],
+        "card": {
+          "id": "AG-TOOL",
+          "title": "工具调用项目，定位本人改动的接口行为",
+          "type": "通用写作参考",
+          "style_rule": "说明哪类输入触发怎样的返回，按本人分工选择“调用、封装、实现、验证”。保留能说明接口行为的一组输入输出。",
+          "writing_examples": [
+            {"confirmed": ["运行现有查询工具", "核对返回值"], "resume": ["调用已有查询工具，核对返回结果。"]},
+            {"confirmed": ["编写查询工具的参数校验", "缺少编号就返回提示", "用空编号检查过缺参提示", "用有效编号对照过返回记录"], "resume": ["为查询工具编写参数校验，对缺少编号的请求返回补填提示。", "用空编号检查缺参提示，再用有效编号对照查询结果与预期记录，覆盖输入缺失和正常查询两种情况。"]}
+          ],
+          "audit": "区分使用现成工具、注册工具、编写处理逻辑和联调。只有学生确认采用 MCP 时才用该协议名。",
+          "evidence_tip": "从已有测试或日志挑一组调用输入和实际返回。若本人处理了错误分支，优先挑能展示该分支的一组。",
+          "sources": [{"title": "Model Context Protocol · Tools（工具参数和返回值）", "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools", "checked": "2026-11-22"}]
+        }
+      },
+      {
+        "terms": ["错引", "引用错误", "引用核对", "核对引用", "预期出处", "期望出处", "标注出处", "问答评测", "回答评测"],
+        "contextual_terms": ["评测", "测试集", "测试题", "测试问题", "测试用例", "设计用例", "失败用例", "回归测试", "复测", "跑测", "评测题", "对照原文", "看原文能不能支持", "检查原文能否支持", "点开回答后面的出处", "打开回答的出处"],
+        "context_terms": ["问答", "引用", "出处", "RAG", "回答", "检索", "智能体", "Agent", "模型输出", "召回"],
+        "card": {
+          "id": "AG-EVAL",
+          "title": "问答评测，把发现的问题写成可复查的记录",
+          "type": "通用写作参考",
+          "style_rule": "把核对对象与判断依据放在同一句。留有差异记录时，再写交给谁或用于哪次复查。",
+          "writing_examples": [
+            {"confirmed": ["点开回答里的出处", "看原文能不能支持这句话"], "resume": ["对照回答所引原文，核查引用内容能否支持对应表述。"]},
+            {"confirmed": ["我给测试题标了预期出处", "把回答实际引用的段落跟预期对比", "把引用不符的问题交给同学复查"], "resume": ["为测试题标注预期出处，对照回答实际引用的段落，将出处不符的问题整理后交给同伴复查。"]}
+          ],
+          "audit": "测试题、预期依据、实际输出和失败记录都可以体现个人贡献。仅有反馈记录时，结果写到反馈为止。分别说明离线功能测试验证的行为和评测题考查的回答或证据质量。题量只代表规模，效果指标需要评分结果。",
+          "evidence_tip": "找一条当时的失败记录，保留问题、预期出处、实际引用三项。若当时还保存了检索片段，可再判断偏差出在找资料还是生成引用；缺少片段时只描述观察到的现象。",
+          "sources": [{"title": "LangChain 官方教程 · Evaluate a RAG application（技术参考）", "url": "https://docs.langchain.com/langsmith/evaluate-rag-tutorial", "checked": "2026-11-22"}]
+        }
+      },
+      {
+        "terms": ["浏览器 Agent", "Browser Agent", "浏览器智能体", "浏览器自动化", "页面快照", "页面状态校验"],
+        "contextual_terms": ["页面变化", "页面变更", "元素校验", "候选编号"],
+        "context_terms": ["浏览器", "browser", "网页", "页面快照", "页面候选"],
+        "card": {
+          "id": "AG-BROWSER",
+          "title": "浏览器 Agent，核对页面状态和执行终点",
+          "type": "通用写作参考",
+          "style_rule": "交代验证发生在哪次页面变化之后，以及依据什么信号作判断。分别用观察、校验或实现表明分工。",
+          "writing_examples": [
+            {"confirmed": ["点过提交", "看页面有没有出现回执"], "resume": ["提交表单后核对页面回执。"]},
+            {"confirmed": ["我写了提交前检查按钮状态的逻辑", "按钮不可用就暂停", "用按钮可用和不可用两种页面试过"], "resume": ["在提交流程中加入按钮状态检查，遇到不可用状态时暂停提交。", "分别在按钮可用和不可用的页面验证提交与暂停分支。"]}
+          ],
+          "audit": "从学生本人描述中定位读取了什么、执行前复核了什么，以及程序实际走到哪一步。把人工确认写在它实际发生的位置。",
+          "evidence_tip": "如保留了异常测试，挑一条页面变化的用例，展示变化前后的输入，以及哪条断言能证明流程及时停止。",
+          "sources": []
+        }
+      },
+      {
+        "terms": ["中断恢复", "断点恢复", "断点续跑", "失败续跑", "失败重跑", "从失败步骤继续", "只重跑", "局部重跑", "工作流检查点", "checkpointer"],
+        "contextual_terms": ["恢复执行", "任务状态", "checkpoint"],
+        "context_terms": ["中断", "断点", "重试", "重跑", "续跑", "重启", "失败", "超时", "已存进度"],
+        "card": {
+          "id": "AG-RECOVERY",
+          "title": "多阶段工作流，确认任务中断后从哪一步继续",
+          "type": "通用写作参考",
+          "style_rule": "交代哪一步失败、从哪一步继续、已有产物怎样处理。按分工选择保存、手动重试或实现恢复。",
+          "writing_examples": [
+            {"confirmed": ["我只手动重跑了失败的一步"], "resume": ["对执行失败的步骤进行手动重试。"]},
+            {"confirmed": ["我为每一步保存处理状态", "失败后用已有入口手动只重跑失败步骤", "确认前一步的输出仍在"], "resume": ["按步骤保存任务状态，失败后通过已有入口单独重试该步骤，并核对前序输出仍然保留。"]}
+          ],
+          "audit": "区分配置自动重试、保存状态、手动续跑和自动恢复。写清本人实现或验证了哪一步。若学生只验证了恢复路径，保留验证者的分工。",
+          "evidence_tip": "如保留了中断记录，挑一次失败任务，对照最后保存的状态、恢复入口及实际重跑的步骤。只有记录支持时才写节省时间或减少调用次数。",
+          "sources": []
+        }
+      },
+      {
+        "terms": ["增量索引", "增量更新索引", "增量建索引", "索引热更新", "重建索引", "索引更新", "更新索引", "只更新改动的文档"],
+        "contextual_terms": ["文档指纹", "文档哈希", "文档Hash", "缓存失效", "旧片段", "过期片段"],
+        "context_terms": ["文档", "手册", "检索", "索引", "知识库", "新版段落", "检出"],
+        "card": {
+          "id": "AG-INDEX",
+          "title": "知识库更新，确认改版资料能查到、过期资料能退出",
+          "type": "通用写作参考",
+          "style_rule": "先写索引更新的范围，再交代用什么查询检查哪个版本。一个问题的结果只能支持这次验证。",
+          "writing_examples": [
+            {"confirmed": ["资料更新后我用原问题又查一次", "这次看到了新版段落"], "resume": ["资料更新后用同一问题复查检索结果，确认返回新版段落。"]},
+            {"confirmed": ["我比对文档版本", "只重建改过的文档", "删除测试文档前后查了同一个问题", "删除后返回的出处里没有这份文档"], "resume": ["比对文档版本，仅为内容变动的文档重建索引。", "在删除测试文档前后用同一问题查询，核对删除后的返回结果已不含该文档。"]}
+          ],
+          "audit": "区分更新源文件、更新索引和刷新答案缓存。一次查到新版能证明该次查询取到了新内容；清理所有旧片段、同步删除和命中率提升需要各自的验证。",
+          "evidence_tip": "找一处确实改过的内容，保存改动前后的原文及同一问题检索到的片段。若本人负责文档删除，再检查删除后还能否检出旧出处。",
+          "sources": []
+        }
+      },
+      {
+        "terms": ["多轮交互", "交互卡", "question卡", "澄清卡片", "技能编排", "自动追问"],
+        "contextual_terms": ["流程编排", "工作流", "表单回填"],
+        "context_terms": ["智能体", "Agent", "模型", "问答", "澄清", "弹卡", "交互", "触发条件", "LangGraph", "TeleAgent"],
+        "card": {
+          "id": "AG-FLOW",
+          "title": "交互工作流，用触发条件与分支演示个人贡献",
+          "type": "通用写作参考",
+          "style_rule": "把分支写成读者能复现的条件和行为。用具体动词交代平台提供的控件与本人配置的判断条件。",
+          "writing_examples": [
+            {"confirmed": ["我试了不填日期", "页面弹出补填提示"], "resume": ["在日期留空时验证表单的补填提示。"]},
+            {"confirmed": ["我配置了缺日期时的追问条件", "日期齐全就提交", "分别用没填和已填日期的输入试过"], "resume": ["配置日期校验分支，缺少日期时引导补填，日期齐全时提交。", "用留空和已填日期的输入分别验证补填与提交流程。"]}
+          ],
+          "audit": "区分平台提供的控件、本人编写的判断条件和实际验证过的分支。",
+          "evidence_tip": "找回能走出不同分支的两组原始输入，并附各自的实际结果。跟随同一任务继续执行的能力需要有对应的运行记录。",
+          "sources": []
+        }
+      }
+    ]
+  }
+]
